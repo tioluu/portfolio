@@ -14,7 +14,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata = {
   title: "Tolu",
-  description: "Software developer. I build the parts of software you don't see.",
+  description:
+    "Software developer. I build the parts of software you don't see.",
 };
 
 export default function RootLayout({ children }) {
@@ -23,7 +24,10 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col"><Header />{children}</body>
+      <body className="mx-auto flex max-w-160 flex-col gap-10 px-6 py-10">
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }

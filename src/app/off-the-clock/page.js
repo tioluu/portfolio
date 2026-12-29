@@ -1,3 +1,3 @@
 export default function OffTheClock() {
-  return <h1>off-the-clock</h1>;
+  return <h1>Off the clock</h1>;
 }

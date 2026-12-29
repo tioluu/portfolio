@@ -27,3 +27,49 @@ body {
   font-size: 15px;
   line-height: 1.6;
 }
+
+/* Footer sprout */
+@keyframes sprout-grow {
+  0%,
+  10% {
+    transform: scaleY(0);
+  }
+  45%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes sprout-leaf {
+  0%,
+  40% {
+    transform: scale(0);
+  }
+  65%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+.sprout-stem {
+  transform-origin: 12px 22px;
+  animation: sprout-grow 3s ease-out infinite;
+}
+
+.sprout-leaf-1 {
+  transform-origin: 12px 14px;
+  animation: sprout-leaf 3s ease-out infinite;
+}
+
+.sprout-leaf-2 {
+  transform-origin: 12px 10px;
+  animation: sprout-leaf 3s ease-out 0.3s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprout-stem,
+  .sprout-leaf-1,
+  .sprout-leaf-2 {
+    animation: none;
+  }
+}

@@ -1,5 +1,6 @@
 import { Inter, JetBrains_Mono } from "next/font/google";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import "./globals.css";
 
 const inter = Inter({
@@ -26,6 +27,7 @@ export default function RootLayout({ children }) {
     >
       <body className="mx-auto flex max-w-160 flex-col gap-10 px-6 py-10">
         <Header />
+        <Footer />
         {children}
       </body>
     </html>

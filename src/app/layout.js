@@ -14,7 +14,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: "Tolu",
+  title: "Tolu Babalola — Backend & DevOps",
   description:
     "Software developer. I build the parts of software you don't see.",
 };

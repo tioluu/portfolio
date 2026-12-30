@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Tolu — Page not found",
+  title: "Tolu Babalola — Page not found",
 };
 
 const linkStyle =

@@ -1,7 +1,7 @@
 import { Section, Row } from "@/components/Section";
 
 export const metadata = {
-  title: "Tolu — Work",
+  title: "Tolu Babalola — Work",
 };
 
 const vendorHubNotes = [
@@ -19,6 +19,7 @@ const otherProjects = [
   {
     label: "Done",
     title: "Portfolio to AWS",
+    href: "https://github.com/tioluu/andrewblog",
     text: "Moved a friend's portfolio onto its own EC2 instance. My first end-to-end migration.",
   },
 ];
@@ -79,7 +80,15 @@ export default function Work() {
 
         {otherProjects.map((item) => (
           <Row key={item.title} label={item.label}>
-            <h3 className="font-semibold">{item.title}</h3>
+            <h3 className="font-semibold">
+              {item.href ? (
+                <a href={item.href} className="hover:text-accent">
+                  {item.title} ↗
+                </a>
+              ) : (
+                item.title
+              )}
+            </h3>
             <p className="mt-0.5 text-muted">{item.text}</p>
           </Row>
         ))}

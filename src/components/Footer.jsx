@@ -25,6 +25,20 @@ const links = [
     ),
   },
   {
+    label: "CV ↓",
+    ariaLabel: "Download CV",
+    href: "/Ipinnuoluwa-Babalola-CV.pdf",
+    download: true,
+    icon: (
+      <>
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <path d="M14 2v6h6" />
+        <path d="M12 12v6" />
+        <path d="M9 15l3 3 3-3" />
+      </>
+    ),
+  },
+  {
     label: "babalola.it@gmail.com",
     href: "mailto:babalola.it@gmail.com",
     icon: (
@@ -72,7 +86,8 @@ export default function Footer() {
           <a
             key={link.href}
             href={link.href}
-            aria-label={link.label}
+            download={link.download}
+            aria-label={link.ariaLabel ?? link.label}
             className="inline-flex items-center justify-center py-3 text-foreground hover:text-accent max-[560px]:size-11 max-[560px]:p-0"
           >
             <svg

@@ -1,7 +1,7 @@
 import { Row } from "@/components/Section";
 
 export const metadata = {
-  title: "Tolu — Off the clock",
+  title: "Tolu Babalola — Off the clock",
 };
 
 const interests = [

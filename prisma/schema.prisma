@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Page {
+  ABOUT
+  WORK
+  OFF_THE_CLOCK
+}
+
+// A titled block on a page, such as Projects.
+model Section {
+  id        String   @id @default(cuid())
+  page      Page
+  slug      String   @unique
+  title     String
+  showTitle Boolean  @default(true)
+  body      String?
+  footnote  String?
+  position  Int
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  entries   Entry[]
+
+  @@index([page, position])
+}
+
+// One row in a section.
+model Entry {
+  id        String   @id @default(cuid())
+  section   Section  @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  sectionId String
+  label     String
+  title     String?
+  place     String?
+  text      String?
+  href      String?
+  notes     String[]
+  stack     String[]
+  position  Int
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([sectionId, position])
+}
+
+// A single piece of text, such as the headline on the About page.
+model Text {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

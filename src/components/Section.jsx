@@ -1,9 +1,11 @@
-export function Section({ title, children }) {
+export function Section({ title, showTitle = true, children }) {
   return (
-    <section>
-      <h2 className="mb-2 font-mono text-xs font-medium tracking-[0.08em] text-faint uppercase">
-        {title}
-      </h2>
+    <section aria-label={showTitle ? undefined : title}>
+      {showTitle && (
+        <h2 className="mb-2 font-mono text-xs font-medium tracking-[0.08em] text-faint uppercase">
+          {title}
+        </h2>
+      )}
       {children}
     </section>
   );
